@@ -1,0 +1,198 @@
+{
+  "_説明": "横長の切り抜きの型。ネットで出回っている作り方の定石から既定値を決めた。縦長は template_short.json を重ねる",
+  "layout": {
+    "_説明": "width・height が null なら元の動画と同じ。background が blur なら、余白を同じ動画をぼかして埋める",
+    "width": null,
+    "height": null,
+    "background": "none",
+    "video_y_ratio": 0.0
+  },
+  "clip": {
+    "_説明": "切り抜き1本の長さの上限",
+    "max_ms": 90000
+  },
+  "hook": {
+    "_説明": "冒頭の1秒で何の動画か分からせる。切り抜きの中で一番強く出たセリフを、本編の前に先に見せる",
+    "enabled": true,
+    "max_ms": 4000,
+    "min_intensity": 1.5
+  },
+  "speed": 1.0,
+  "loudness": {
+    "_説明": "叫び声などで急に大きくなる所だけ音量を下げる。普段の声 (使う所の真ん中の大きさ) より cap_db 以上大きい所を、cap_db まで下げる。音声を区切ってそれぞれの音量にする。warn_db 以上下げた所 (下げる前に普段の声より cap_db + warn_db 以上大きかった所) があれば、動画の頭からそこまで「音量注意」の札を出す",
+    "enabled": true,
+    "cap_db": 6.0,
+    "warning": true,
+    "warn_db": 6.0,
+    "warning_text": "音量注意",
+    "warning_size_w": 0.05,
+    "warning_sub": "この先 大きな音が出ます",
+    "warning_font": "Dela Gothic One",
+    "warning_bg": "ffd400"
+  },
+  "jetcut": {
+    "_説明": "無言の間を詰める。セリフの間が max_gap_ms を超えたら、keep_ms だけ残して切る。word_level なら単語の間 (句読点の間) も詰める",
+    "enabled": true,
+    "max_gap_ms": 700,
+    "keep_ms": 250,
+    "word_level": false
+  },
+  "telop": {
+    "_説明": "字幕の飾り。outer は外側のもう一重の縁 (二重縁取り)。bounce・strong_bounce は、出方が bounce の時の始めの拡大率。小さく出て、行き過ぎて戻る動きで弾む。tilt は感情が出た字幕を交互に傾ける角度。shake_text は怒りの字幕を震わせる。reveal_cps は1秒に何文字ずつ出すか (0 で一度に出す)。keyword は区切りの中で目立たせる語 (漢字・カタカナの長い語) の色と大きさを変える。strong_outer は感情が出た字幕の三重目の縁。band は感情が出た字幕の下に帯を敷く。flash_power を超えた区切りの頭で画面を白く光らせる",
+    "outer": "000000",
+    "outer_size": 0,
+    "bounce": 0.6,
+    "strong_bounce": 0.5,
+    "tilt": 0,
+    "shake_text": false,
+    "reveal_cps": 0,
+    "keyword": false,
+    "keyword_color": "ffe100",
+    "keyword_scale": 1.0,
+    "strong_outer": null,
+    "strong_outer_size": 0,
+    "band": false,
+    "band_alpha": 30,
+    "flash_power": 99,
+    "flash_frames": 2
+  },
+  "variants": {
+    "_説明": "字幕の見た目と出方。候補を並べると、動画1本につき1つを選んで最後まで通す。seed を変えると選び方が変わる。見た目: edge (白文字に話者の色の縁)、fill (話者の色の文字に subtitle.edge の縁)、fill_white (話者の色の文字に白い縁)、dark_band (白文字に黒い座布団)、yellow (黄色い文字に黒い縁)。出方: type (1文字ずつ)、fade (ふわっと)、slide (横から滑り込む)、drop (上から落ちる)、bounce (縮んでから弾む)、zoom_in (大きい所から縮んで決まる)、none",
+    "plain_looks": [
+      "scheme"
+    ],
+    "plain_entrances": [
+      "none"
+    ],
+    "strong_entrances": [
+      "none"
+    ],
+    "strong_band": [
+      false
+    ],
+    "seed": 7
+  },
+  "band_colors": {
+    "excite": "c00000",
+    "joy": "e0307a",
+    "anger": "400000",
+    "sad": "203060",
+    "tense": "104010"
+  },
+  "subtitle": {
+    "_説明": "太い丸ゴシック体、白に黒の縁。strong_font は感情が出た字幕のフォント。size_w は画面の幅に対する字の大きさ。max_chars は1つの字幕の字数の上限。break_at の文字の後で区切る",
+    "font": "コーポレート・ロゴ（ラウンド）ver3 Bold",
+    "strong_font": "GenSenRounded2 JP H",
+    "size_w": 0.032,
+    "max_scale": 1.6,
+    "y_ratio": 0.4,
+    "align": 7,
+    "max_chars": 24,
+    "break_at": "。！？!?",
+    "scheme": "fill",
+    "speaker_colors": [
+      "ffffff",
+      "a8e0ff",
+      "ffd0a8",
+      "c8ffc8"
+    ],
+    "edge": "000000"
+  },
+  "mood": {
+    "_説明": "感情が出た区切りだけ見た目と演出を変える。普段のセリフは話者の色のまま",
+    "excite": {
+      "color": "ffe100",
+      "edge": "c00000",
+      "scale": 1.25,
+      "effect": "zoom"
+    },
+    "joy": {
+      "color": "ff8fc8",
+      "edge": "ffffff",
+      "scale": 1.15,
+      "effect": "zoom"
+    },
+    "anger": {
+      "color": "ff3030",
+      "edge": "000000",
+      "scale": 1.25,
+      "effect": "shake"
+    },
+    "sad": {
+      "color": "8fb8ff",
+      "edge": "000000",
+      "scale": 1.0,
+      "effect": null
+    },
+    "tense": {
+      "color": "c0ffc0",
+      "edge": "003000",
+      "scale": 1.0,
+      "effect": "shake"
+    }
+  },
+  "effects": {
+    "_説明": "min_power を超えた区切りを「感情が出た」とみなす。video_fx が false なら、動画には拡大・振動をかけず、字幕だけを動かす。tempo_zoom は普段の区切りで順に使う動画の拡大率 (テンポ出し)。空なら使わない",
+    "min_power": 1.5,
+    "video_fx": true,
+    "tempo_zoom": []
+  },
+  "title": {
+    "_説明": "画面の上に出し続けるタイトル。切り抜きごとに AviUtl で書き換える前提の下書き。auto なら story で LLM が付けたタイトル、無ければ山のセリフを引用し、感情の見出し (prefix) を付け、大事な語を keyword_color で大きくする。y_ratio が above_video なら動画より上の面の真ん中に置く。band_color を入れると下に帯を敷く",
+    "enabled": true,
+    "text": "【切り抜き】{mood_ja}",
+    "font": "GenSenRounded2 JP H",
+    "auto": false,
+    "prefix": {
+      "excite": "【大興奮】",
+      "joy": "【歓喜】",
+      "anger": "【ブチギレ】",
+      "sad": "【しょんぼり】",
+      "tense": "【ビビり】",
+      "plain": "【切り抜き】"
+    },
+    "keyword_color": "e00000",
+    "keyword_scale": 1.25,
+    "band_color": null,
+    "outer": true,
+    "size_w": 0.028,
+    "y_ratio": -0.44,
+    "color": "ffffff",
+    "edge": "e00060"
+  },
+  "credit": {
+    "_説明": "一番下に出す出典。source.title が入っている時だけ出す",
+    "enabled": false,
+    "text": "元配信: {title}",
+    "size_w": 0.03,
+    "y_ratio": 0.46,
+    "color": "666666",
+    "edge": "ffffff"
+  },
+  "se": {
+    "_説明": "効果音は感情が出た区切りの頭に置き、続けて鳴らないよう min_gap_ms 空ける。pop は普段の区切りで1つおきに短い音を鳴らす",
+    "min_gap_ms": 4000,
+    "volume": 80,
+    "pop": false
+  },
+  "source": {
+    "_説明": "元配信の URL とタイトル。概要欄の下書きに入れる",
+    "title": "",
+    "url": ""
+  },
+  "comment": {
+    "_説明": "配信者が答えたコメントを、動画の上の方に札で出す (story で LLM が選んだ物)。書いた人の名前は出さない",
+    "enabled": true,
+    "size_w": 0.045,
+    "bg": "ffffff",
+    "bg_alpha": 8.0,
+    "color": "222222",
+    "edge": "ffffff",
+    "label": "コメント",
+    "label_color": "888888",
+    "lead_ms": 600,
+    "hold_ms": 3500,
+    "min_ms": 2000,
+    "y_margin": 0.012
+  }
+}

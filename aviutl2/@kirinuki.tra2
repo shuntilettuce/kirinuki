@@ -1,0 +1,27 @@
+@減速
+--twopoint
+local t = math.min(1, math.max(0, obj.getpoint("index")))
+local s, e = obj.getpoint(0), obj.getpoint(1)
+return s + (e - s) * (1 - (1 - t) ^ 3)
+@強い減速
+--twopoint
+local t = math.min(1, math.max(0, obj.getpoint("index")))
+local s, e = obj.getpoint(0), obj.getpoint(1)
+return s + (e - s) * (1 - (1 - t) ^ 5)
+@戻る
+--twopoint
+local t = math.min(1, math.max(0, obj.getpoint("index")))
+local s, e = obj.getpoint(0), obj.getpoint(1)
+local u = t - 1
+return s + (e - s) * (1 + 2.7 * u ^ 3 + 1.7 * u ^ 2)
+@軽く戻る
+--twopoint
+local t = math.min(1, math.max(0, obj.getpoint("index")))
+local s, e = obj.getpoint(0), obj.getpoint(1)
+local u = t - 1
+return s + (e - s) * (1 + 1.9 * u ^ 3 + 0.9 * u ^ 2)
+@加速
+--twopoint
+local t = math.min(1, math.max(0, obj.getpoint("index")))
+local s, e = obj.getpoint(0), obj.getpoint(1)
+return s + (e - s) * t ^ 3

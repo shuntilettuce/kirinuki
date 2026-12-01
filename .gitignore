@@ -1,0 +1,34 @@
+# 公開するのは、ツールを動かすのに要る物だけ。ほかは全部外す。
+# 試しに使った配信や書き出した .exo/.aup2 には、手元の絶対パスや視聴者の名前が入るため。
+# 新しいファイルを公開する時は、下に1行足す。
+*
+
+!.gitignore
+!.gitattributes
+!LICENSE
+
+# 動かす物
+!はじめる.bat
+!requirements.txt
+!app.py
+!ui.html
+!setup_check.py
+!kirinuki.py
+!highlight.py
+!chat.py
+!story.py
+!amivoice.py
+!exo.py
+!aup2.py
+!fontsize.py
+
+# 見た目の型と、AviUtl2 の動きのスクリプト
+!template.json
+!template_short.json
+!aviutl2/
+!aviutl2/@kirinuki.tra2
+
+# 説明
+!README.md
+!コードの読み方.md
+!フォントの使用条件.md

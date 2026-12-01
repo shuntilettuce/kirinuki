@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kirinuki</title>
+<style>
+:root {
+  --bg: #ffffff; --ink: #111111; --sub: #8a8a8a; --line: #ececec; --field: #f7f7f7; --warn: #b4531c;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111111; --ink: #f2f2f2; --sub: #7d7d7d; --line: #242424; --field: #1a1a1a; --warn: #e08a5a; }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; color: var(--ink); background: var(--bg);
+       font: 14px/1.8 "BIZ UDPGothic", "Yu Gothic UI", "Hiragino Sans", sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 72px 16px 120px; }
+h1 { font-size: 15px; font-weight: 600; letter-spacing: .08em; margin: 0; }
+.lead { color: var(--sub); margin: 2px 0 56px; }
+section { margin: 0 0 48px; }
+h2 { font-size: 11px; font-weight: 600; letter-spacing: .12em; color: var(--sub); margin: 0 0 14px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+input[type=text], input[type=password], select { font: inherit; color: var(--ink); background: var(--field); border: 0;
+  border-radius: 6px; padding: 9px 12px; outline: none; }
+input[type=text]:focus, input[type=password]:focus, select:focus { box-shadow: 0 0 0 1px var(--ink); }
+#url { flex: 1; min-width: 0; }
+button { font: inherit; border: 0; border-radius: 6px; padding: 9px 16px; cursor: pointer;
+  background: var(--ink); color: var(--bg); }
+button.link { background: none; color: var(--sub); padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+button.link:hover { color: var(--ink); }
+button:disabled { opacity: .25; cursor: default; }
+.meta { display: grid; grid-template-columns: 88px 1fr; gap: 2px 12px; margin: 0 0 24px; }
+.meta dt { color: var(--sub); } .meta dd { margin: 0; overflow-wrap: anywhere; }
+.flag { color: var(--sub); margin-left: 8px; font-size: 12px; }
+.flag.warn { color: var(--warn); }
+label.check { display: flex; gap: 10px; align-items: flex-start; padding: 3px 0; cursor: pointer; }
+label.check input { margin-top: 7px; accent-color: var(--ink); }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; }
+.opts label { display: flex; flex-direction: column; gap: 4px; color: var(--sub); font-size: 12px; }
+.opts label.wide { grid-column: 1 / -1; }
+.note { color: var(--sub); font-size: 12px; margin: 10px 0 0; }
+ol.steps { list-style: none; padding: 0; margin: 0; }
+ol.steps li { display: flex; gap: 12px; padding: 2px 0; color: var(--sub); }
+ol.steps li.run, ol.steps li.done, ol.steps li.error { color: var(--ink); }
+ol.steps .mark { width: 14px; font-family: var(--mono); }
+ol.steps li.run .mark { animation: blink 1s infinite alternate; }
+ol.steps li.error { color: var(--warn); }
+ol.steps small { color: var(--sub); margin-left: auto; font-size: 12px; }
+@keyframes blink { to { opacity: .2; } }
+details summary { cursor: pointer; color: var(--sub); font-size: 12px; margin-top: 12px; list-style: none; }
+details summary::before { content: "+ "; } details[open] summary::before { content: "− "; }
+pre.log { font: 11px/1.6 var(--mono); color: var(--sub); background: var(--field); border-radius: 6px;
+  padding: 12px; max-height: 280px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.clip { padding: 18px 0; border-top: 1px solid var(--line); }
+.clip:first-child { border-top: 0; padding-top: 0; }
+.clip h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.clip h3 .n { color: var(--sub); font-weight: 400; margin-right: 10px; font-family: var(--mono); font-size: 13px; }
+.clip p { margin: 2px 0 6px; color: var(--sub); }
+.clip code { display: block; font: 11px var(--mono); color: var(--sub); overflow-wrap: anywhere; }
+.clip .row { margin-top: 8px; gap: 16px; }
+textarea { width: 100%; min-height: 110px; font: 11px/1.6 var(--mono); color: var(--ink); background: var(--field);
+  border: 0; border-radius: 6px; padding: 10px; }
+.hidden { display: none; }
+ul.need { list-style: none; padding: 0; margin: 0; }
+ul.need li { padding: 4px 0; }
+ul.need li .ng { color: var(--warn); font-family: var(--mono); margin-right: 8px; }
+ul.need li small { display: block; color: var(--sub); margin-left: 22px; }
+ul.need li a { color: var(--ink); }
+.keys { display: grid; gap: 12px; margin: 12px 0; }
+.keys label { display: flex; flex-direction: column; gap: 4px; color: var(--sub); font-size: 12px; }
+.ok { color: var(--sub); font-size: 12px; margin-left: 6px; }
+.error-box { color: var(--warn); margin: 10px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>kirinuki</h1>
+  <p class="lead">配信の URL から、切り抜きの AviUtl2 プロジェクトを作ります。</p>
+
+  <section class="hidden" id="needCard">
+    <h2>準備</h2>
+    <ul class="need" id="need"></ul>
+  </section>
+
+  <section>
+    <h2>URL</h2>
+    <form id="probe" class="row">
+      <input type="text" id="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+      <button id="probeBtn">調べる</button>
+    </form>
+    <p id="probeErr" class="error-box hidden"></p>
+  </section>
+
+  <section class="hidden" id="infoCard">
+    <h2>確認</h2>
+    <dl class="meta" id="meta"></dl>
+    <div id="checks"></div>
+    <div class="opts">
+      <label class="wide">ゲームの名前 (クレジットに入る)<input type="text" id="game" placeholder="配信で遊んでいたゲームのタイトル"></label>
+      <label>本数<select id="top"><option>3</option><option>4</option><option selected>5</option><option>8</option><option>10</option><option>15</option><option>20</option></select></label>
+      <label>形<select id="format"><option value="short" selected>縦 (ショート)</option><option value="landscape">横</option></select></label>
+      <label class="wide">見た目の型<select id="style"><option value="auto" selected>場面ごとに選ぶ</option><option value="horror">ホラー</option><option value="variety">バラエティ</option><option value="yuru">雑談</option></select></label>
+    </div>
+    <button id="runBtn" disabled>作る</button>
+    <p class="note" id="cost"></p>
+  </section>
+
+  <section class="hidden" id="jobCard">
+    <h2>進み具合</h2>
+    <ol class="steps" id="steps"></ol>
+    <p id="jobErr" class="error-box hidden"></p>
+    <details><summary>ログ</summary><pre class="log" id="log"></pre></details>
+  </section>
+
+  <section class="hidden" id="outCard">
+    <h2>切り抜き</h2>
+    <div id="clips"></div>
+    <p class="note">「AviUtl2 で開く」で開いて、仕上げてから動画に書き出します。
+      <button class="link" id="openDir">フォルダを開く</button></p>
+  </section>
+
+  <section>
+    <details id="settings"><summary>設定</summary>
+      <div class="keys">
+        <label>AmiVoice の APPKEY<span class="ok" id="setAmi"></span><input type="password" id="amivoice_appkey" autocomplete="off" placeholder="変える時だけ入れる"></label>
+        <label>Claude API のキー (OpenCode を使っていない時だけ)<span class="ok" id="setClaude"></span><input type="password" id="anthropic_api_key" autocomplete="off" placeholder="変える時だけ入れる"></label>
+      </div>
+      <button id="saveKeys">保存</button>
+      <p class="note">キーはこの PC の中にだけ保存し、画面には出しません。切り抜きは <span id="outRoot"></span> にできます。</p>
+    </details>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let info = null, polling = null, outDir = "";
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const j = await r.json();
+  if (!r.ok || j.error) throw new Error(j.error || r.statusText);
+  return j;
+}
+
+const hms = (s) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+$("probe").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("probeErr").classList.add("hidden");
+  $("probeBtn").disabled = true; $("probeBtn").textContent = "…";
+  try {
+    info = await api("/api/probe", {url: $("url").value.trim()});
+    showInfo();
+  } catch (err) {
+    $("probeErr").textContent = err.message; $("probeErr").classList.remove("hidden");
+  } finally {
+    $("probeBtn").disabled = false; $("probeBtn").textContent = "調べる";
+  }
+});
+
+async function showInfo() {
+  const cc = /creative commons/i.test(info.license);
+  const archive = info.live_status === "was_live";
+  $("meta").innerHTML = `
+    <dt>タイトル</dt><dd>${esc(info.title)}</dd>
+    <dt>チャンネル</dt><dd>${esc(info.channel)}</dd>
+    <dt>長さ</dt><dd>${hms(info.duration)}</dd>
+    <dt>ライセンス</dt><dd>${esc(info.license || "表示なし")}<span class="flag ${cc ? "" : "warn"}">${cc ? "✓" : "要確認"}</span></dd>
+    <dt>種類</dt><dd>${archive ? "ライブ配信のアーカイブ" : esc(info.live_status || "普通の動画")}<span class="flag ${archive ? "" : "warn"}">${archive ? "✓" : "要確認"}</span></dd>
+    <dt>チャット</dt><dd>${info.has_chat ? "あり" : "なし"}</dd>`;
+  const checks = await api("/api/checks", {});
+  $("checks").innerHTML = checks.map((c) =>
+    `<label class="check"><input type="checkbox" data-k="${c.key}"><span>${esc(c.label)}</span></label>`).join("");
+  $("checks").querySelectorAll("input").forEach((i) => i.addEventListener("change", updateRun));
+  const min = Math.ceil(info.duration / 60);
+  $("cost").innerHTML = info.cached.recognize
+    ? "書き起こし済みの配信です。AmiVoice には丸ごと送り直しません。"
+    : `AmiVoice に約${min}分の音声を送ります。` +
+      (info.appkey ? "" : ` <span class="flag warn">下の「設定」に AmiVoice の APPKEY を入れてください</span>`);
+  $("infoCard").classList.remove("hidden");
+  updateRun();
+}
+
+function checksState() {
+  const o = {};
+  $("checks").querySelectorAll("input").forEach((i) => (o[i.dataset.k] = i.checked));
+  return o;
+}
+function updateRun() {
+  const all = Object.values(checksState()).every(Boolean);
+  $("runBtn").disabled = !all || (!info.cached.recognize && !info.appkey);
+}
+
+$("runBtn").addEventListener("click", async () => {
+  try {
+    await api("/api/run", {info, checks: checksState(), top: $("top").value, format: $("format").value, style: $("style").value, game: $("game").value});
+    startPolling();
+  } catch (err) { alert(err.message); }
+});
+
+function startPolling() {
+  $("jobCard").classList.remove("hidden");
+  clearInterval(polling);
+  polling = setInterval(poll, 1000);
+  poll();
+}
+
+const MARK = {wait: "·", run: "›", done: "✓", skip: "–", error: "×"};
+async function poll() {
+  const j = await api("/api/job");
+  outDir = j.dir;
+  $("steps").innerHTML = j.steps.map((s) =>
+    `<li class="${s.status}"><span class="mark">${MARK[s.status]}</span><span>${esc(s.name)}</span><small>${esc(s.note)}</small></li>`).join("");
+  const log = $("log"), atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 8;
+  log.textContent = j.log.join("\n");
+  if (atEnd) log.scrollTop = log.scrollHeight;
+  $("jobErr").textContent = j.error; $("jobErr").classList.toggle("hidden", !j.error);
+  $("runBtn").disabled = j.state === "running";
+  if (j.clips.length) {
+    $("outCard").classList.remove("hidden");
+    $("clips").innerHTML = j.clips.map((c) => `
+      <div class="clip">
+        <h3><span class="n">${String(c.n).padStart(2, "0")}</span>${esc(c.title)}</h3>
+        <p>${esc(c.concept)}<br>${esc(c.peak)} ・ ${esc(c.style)} ・ ${esc(c.score)}点</p>
+        <code>${esc(c.file)}</code>
+        <div class="row">
+          <button class="link" data-open="${esc(c.aup2)}">AviUtl2 で開く</button>
+          <details><summary>概要欄</summary><textarea readonly>${esc(c.description)}</textarea></details>
+        </div>
+      </div>`).join("");
+    $("clips").querySelectorAll("button[data-open]").forEach((b) => b.addEventListener("click",
+      () => api("/api/open", {path: b.dataset.open}).catch((e) => alert(e.message))));
+  }
+  if (j.state !== "running") clearInterval(polling);
+}
+
+$("openDir").addEventListener("click", () => api("/api/open", {path: outDir}).catch((e) => alert(e.message)));
+
+// 足りない物と、キーが入っているか
+async function health() {
+  const h = await api("/api/health");
+  const ng = h.items.filter((i) => !i.ok);
+  $("need").innerHTML = ng.map((i) => `<li><span class="ng">×</span>${esc(i.name)}<small>${esc(i.how)}` +
+    (i.fonts ? "<br>" + i.fonts.map((f) => f.page ? `<a href="${esc(f.page)}" target="_blank" rel="noopener">${esc(f.name)}</a>` : esc(f.name)).join("、") : "") +
+    "</small></li>").join("");
+  $("needCard").classList.toggle("hidden", !ng.length);
+  $("setAmi").textContent = h.set.amivoice_appkey ? "保存済み" : "";
+  $("setClaude").textContent = h.set.anthropic_api_key ? "保存済み" : "";
+  $("outRoot").textContent = h.out;
+  if (ng.some((i) => i.setting)) $("settings").open = true;
+}
+$("saveKeys").addEventListener("click", async () => {
+  try {
+    await api("/api/settings", {amivoice_appkey: $("amivoice_appkey").value, anthropic_api_key: $("anthropic_api_key").value});
+    $("amivoice_appkey").value = ""; $("anthropic_api_key").value = "";
+    await health();
+    if (info) { info = await api("/api/probe", {url: info.url}); showInfo(); }
+  } catch (e) { alert(e.message); }
+});
+health();
+
+// 前の作業が残っていれば表示する
+api("/api/job").then((j) => { if (j.state !== "idle") startPolling(); });
+</script>
+</body>
+</html>

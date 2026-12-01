@@ -1,0 +1,368 @@
+{
+  "_説明": "ショート用の縦長の型。template.json に重ねて使う (--format short)。見せ方は styles から1本に1つ選び、動画の中では混ぜない",
+  "layout": {
+    "width": 1080,
+    "height": 1920,
+    "background": "panel",
+    "panel_color": "ffffff",
+    "video_scale": 1.15,
+    "video_y_ratio": -0.047
+  },
+  "credit": {
+    "enabled": true
+  },
+  "clip": {
+    "max_ms": 60000
+  },
+  "hook": {
+    "enabled": false,
+    "_説明": "縦長では先出しをしない。同じ場面が2回出るとくどく、流れも分からなくなるため"
+  },
+  "jetcut": {
+    "max_gap_ms": 200,
+    "keep_ms": 100,
+    "word_level": true,
+    "keep_sound_db": -30,
+    "_説明": "言葉の間が max_gap_ms を超えたら詰める。keep_sound_db を超える音 (叫び声・ゲームの効果音) が鳴っている所は、言葉が無くても残す"
+  },
+  "subtitle": {
+    "font": "LINE Seed JP App_OTF ExtraBold",
+    "strong_font": "Dela Gothic One",
+    "size_w": 0.11,
+    "max_scale": 1.15,
+    "y_ratio": "below_video",
+    "below_gap": 1.0,
+    "align": 1,
+    "max_chars": 12,
+    "max_lines": 2,
+    "break_at": "。、！？!?",
+    "scheme": "edge",
+    "speaker_colors": [
+      "ff3d8b",
+      "1f8fff",
+      "ff8a00",
+      "16b862"
+    ]
+  },
+  "telop": {
+    "outer": "555555",
+    "outer_size": 4,
+    "shake_text": true,
+    "reveal_cps": 45,
+    "keyword": true,
+    "keyword_color": "ffe100",
+    "keyword_scale": 1.2,
+    "strong_outer": "333333",
+    "strong_outer_size": 4,
+    "band": true,
+    "band_alpha": 25,
+    "leave_ms": 200
+  },
+  "variants": {
+    "plain_looks": "edge",
+    "plain_entrances": "fade",
+    "strong_entrances": "bounce",
+    "strong_band": true
+  },
+  "mood": {
+    "joy": {
+      "color": "ffffff",
+      "edge": "ff3d8b",
+      "scale": 1.15,
+      "effect": "zoom"
+    }
+  },
+  "effects": {
+    "min_power": 0.5,
+    "video_fx": false,
+    "strong_gap_ms": 4000
+  },
+  "title": {
+    "text": "【切り抜き】\n{mood_ja}",
+    "font": "LINE Seed JP App_OTF ExtraBold",
+    "auto": true,
+    "size_w": 0.12,
+    "y_ratio": "above_video",
+    "color": "111111",
+    "edge": "ffffff",
+    "outer": false
+  },
+  "se": {
+    "min_gap_ms": 800,
+    "pop": true
+  },
+  "style": "auto",
+  "style_by_mood": {
+    "excite": "variety",
+    "joy": "variety",
+    "anger": "variety",
+    "tense": "horror",
+    "sad": "horror",
+    "plain": "yuru"
+  },
+  "style_default": "variety",
+  "styles": {
+    "variety": {
+      "_説明": "バラエティ。白い面、本文は LINE Seed の太字、山は Dela Gothic One。色は黒・赤・黄の3つだけ。普段は黒い文字で大事な語を赤く、山は赤い帯に白文字・黒い縁で大事な語を黄色に。帯の色は1本の中で変えない",
+      "variants": {
+        "plain_looks": "ink",
+        "plain_entrances": "fade",
+        "strong_entrances": "bounce",
+        "strong_band": true
+      },
+      "telop": {
+        "outer": null,
+        "outer_size": 0,
+        "strong_outer": "ffffff",
+        "strong_outer_size": 5,
+        "keyword_color": "ffe100",
+        "band_alpha": 0,
+        "plain_keyword_color": "d0102c"
+      },
+      "band_colors": {
+        "excite": "d0102c",
+        "joy": "d0102c",
+        "anger": "d0102c",
+        "sad": "d0102c",
+        "tense": "d0102c"
+      },
+      "mood": {
+        "excite": {
+          "color": "ffffff",
+          "edge": "1a1a1a",
+          "scale": 1.15,
+          "effect": "zoom"
+        },
+        "joy": {
+          "color": "ffffff",
+          "edge": "1a1a1a",
+          "scale": 1.15,
+          "effect": "zoom"
+        },
+        "anger": {
+          "color": "ffffff",
+          "edge": "1a1a1a",
+          "scale": 1.15,
+          "effect": "shake"
+        },
+        "sad": {
+          "color": "ffffff",
+          "edge": "1a1a1a",
+          "scale": 1.15,
+          "effect": "zoom"
+        },
+        "tense": {
+          "color": "ffffff",
+          "edge": "1a1a1a",
+          "scale": 1.15,
+          "effect": "shake"
+        }
+      }
+    },
+    "zabuton": {
+      "_説明": "座布団テロップ。普段の字幕は黒い座布団に白文字、横から滑り込む。山は赤い座布団に大きく出る。タイトルも赤い帯に白抜き",
+      "subtitle": {
+        "font": "LINE Seed JP App_OTF ExtraBold",
+        "strong_font": "LINE Seed JP App_OTF ExtraBold"
+      },
+      "telop": {
+        "outer": "000000",
+        "outer_size": 0,
+        "strong_outer": null,
+        "strong_outer_size": 0
+      },
+      "variants": {
+        "plain_looks": "dark_band",
+        "plain_entrances": "slide",
+        "strong_entrances": "zoom_in",
+        "strong_band": true
+      },
+      "mood": {
+        "excite": {
+          "color": "ffe100",
+          "edge": "000000",
+          "scale": 1.1,
+          "effect": "zoom"
+        },
+        "joy": {
+          "color": "ffffff",
+          "edge": "000000",
+          "scale": 1.1,
+          "effect": "zoom"
+        },
+        "anger": {
+          "color": "ffffff",
+          "edge": "000000",
+          "scale": 1.1,
+          "effect": "shake"
+        },
+        "sad": {
+          "color": "ffffff",
+          "edge": "000000",
+          "scale": 1.0,
+          "effect": null
+        },
+        "tense": {
+          "color": "ffffff",
+          "edge": "000000",
+          "scale": 1.0,
+          "effect": "shake"
+        }
+      },
+      "title": {
+        "band_color": "c00000",
+        "color": "ffffff",
+        "edge": "c00000",
+        "keyword_color": "ffe100",
+        "font": "LINE Seed JP App_OTF ExtraBold"
+      },
+      "band_colors": {
+        "excite": "c00000",
+        "joy": "c00000",
+        "anger": "c00000",
+        "sad": "c00000",
+        "tense": "c00000"
+      }
+    },
+    "horror": {
+      "_説明": "ホラー・緊張。黒い面、本文は明朝体、山とタイトルはかすれた源界明朝。白文字に黒い縁。1文字ずつ出し、強い所は赤く震わせる。帯は敷かない。怖さは間で出るので、無言の間は短く詰めすぎない",
+      "layout": {
+        "panel_color": "0a0a0a"
+      },
+      "subtitle": {
+        "font": "Shippori Mincho B1 SemiBold",
+        "strong_font": "Genkaimincho"
+      },
+      "telop": {
+        "outer": "000000",
+        "outer_size": 0,
+        "strong_outer": "000000",
+        "strong_outer_size": 6,
+        "keyword_color": "ff2020",
+        "band": false
+      },
+      "variants": {
+        "plain_looks": "white",
+        "plain_entrances": "type",
+        "strong_entrances": "zoom_in",
+        "strong_band": false
+      },
+      "mood": {
+        "excite": {
+          "color": "ffffff",
+          "edge": "a00000",
+          "scale": 1.1,
+          "effect": "shake"
+        },
+        "joy": {
+          "color": "ffffff",
+          "edge": "000000",
+          "scale": 1.0,
+          "effect": null
+        },
+        "anger": {
+          "color": "ff2020",
+          "edge": "000000",
+          "scale": 1.15,
+          "effect": "shake"
+        },
+        "sad": {
+          "color": "c8d0e0",
+          "edge": "000000",
+          "scale": 1.0,
+          "effect": null
+        },
+        "tense": {
+          "color": "ffffff",
+          "edge": "a00000",
+          "scale": 1.1,
+          "effect": "shake"
+        }
+      },
+      "title": {
+        "font": "Genkaimincho",
+        "color": "ffffff",
+        "edge": "000000",
+        "keyword_color": "ff2020",
+        "prefix": {
+          "excite": "【絶叫】",
+          "tense": "【恐怖】",
+          "anger": "【絶叫】",
+          "plain": "【ホラー】"
+        }
+      },
+      "credit": {
+        "color": "aaaaaa",
+        "edge": "000000"
+      },
+      "jetcut": {
+        "max_gap_ms": 500,
+        "keep_ms": 300
+      }
+    },
+    "yuru": {
+      "_説明": "ゆる雑談。クリーム色の面、本文は細めの丸ゴシック、山とタイトルははちまるポップ。普段は話者の色の文字、山は橙1色に白い縁。帯も黄色の強調も使わない",
+      "layout": {
+        "panel_color": "fff4dc"
+      },
+      "subtitle": {
+        "font": "GenSenRounded2 JP B",
+        "strong_font": "Hachi Maru Pop"
+      },
+      "telop": {
+        "outer": "7a5a3a",
+        "outer_size": 3,
+        "strong_outer": null,
+        "strong_outer_size": 0,
+        "keyword": false,
+        "band": false,
+        "shake_text": false,
+        "strong_bounce": 0.8
+      },
+      "variants": {
+        "plain_looks": "fill_white",
+        "plain_entrances": "fade",
+        "strong_entrances": "bounce",
+        "strong_band": false
+      },
+      "mood": {
+        "excite": {
+          "color": "ff6a3d",
+          "edge": "ffffff",
+          "scale": 1.1,
+          "effect": null
+        },
+        "joy": {
+          "color": "ff6a3d",
+          "edge": "ffffff",
+          "scale": 1.1,
+          "effect": null
+        },
+        "anger": {
+          "color": "ff6a3d",
+          "edge": "ffffff",
+          "scale": 1.1,
+          "effect": null
+        },
+        "sad": {
+          "color": "ff6a3d",
+          "edge": "ffffff",
+          "scale": 1.0,
+          "effect": null
+        },
+        "tense": {
+          "color": "ff6a3d",
+          "edge": "ffffff",
+          "scale": 1.0,
+          "effect": null
+        }
+      },
+      "title": {
+        "font": "Hachi Maru Pop",
+        "color": "5a3a1a",
+        "edge": "ffffff",
+        "keyword_color": "ff6a00"
+      }
+    }
+  }
+}

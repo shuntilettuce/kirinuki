@@ -1,0 +1,5 @@
+numpy
+requests
+yt-dlp
+anthropic
+fonttools
