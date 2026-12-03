@@ -5,7 +5,7 @@
 
 盛り上がった所は、音量ではなく AmiVoice API の感情分析の値で探します。
 感情が普段より跳ねた所を候補にし、LLM がセリフを読んで、話が分かる場面と範囲とタイトルを決めます。
-字幕と字幕の動き・チャットのコメントの札・叫び声の音量の調整までを付けて書き出します。
+字幕と字幕の動き・チャットのコメントカード・叫び声の音量の調整までを付けて書き出します。
 
 ## 流れ
 
@@ -19,7 +19,7 @@ flowchart TB
   story <--> llm[("LLM<br>OpenCode Go")]
   story --> refine["3. refine<br>選んだ場面のセリフだけ送り直す"]
   refine <--> ami2[("AmiVoice API<br>単語登録付き")]
-  refine --> build["4. build<br>字幕・コメントの札・音量・無言を詰める"]
+  refine --> build["4. build<br>字幕・コメントカード・音量・無言を詰める"]
   dl -. チャット .-> build
   build --> aup2["切り抜きの .aup2<br>最大20本"]
   aup2 --> human["人が選んで AviUtl2 で仕上げる"]
