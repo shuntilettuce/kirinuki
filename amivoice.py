@@ -43,7 +43,7 @@ def submit(audio: Path, engine: str = "-a-general",
 
     送る設定:
       sentimentAnalysis=True  感情の値も返させる (このツールの山探しの元)
-      loggingOptOut=True      送った音声をサービスの改善に使わせない
+      loggingOptOut=True      送った音声と認識結果をサーバーに保存させない
       profileWords            単語登録。refine の時だけ、LLM が挙げた聞き違いの語を渡す"""
     opts = [f"grammarFileNames={engine}", "sentimentAnalysis=True", "loggingOptOut=True"]
     if words:
