@@ -217,7 +217,7 @@ def cmd_recognize(a):
     """配信を丸ごと AmiVoice に送り、1回目の結果を保存する。"""
     import amivoice
     out = first_json(a)
-    amivoice.recognize(a.media, out, api=a.api, engine=a.engine, diarization=a.diarization)
+    amivoice.recognize(a.media, out, engine=a.engine, diarization=a.diarization)
     print(f"保存: {out}")
 
 
@@ -307,7 +307,7 @@ def cmd_refine(a):
         with tempfile.TemporaryDirectory() as td:
             audio = amivoice.cut_audio(a.media, st, en, Path(td) / "line.wav")
             try:
-                res = amivoice.recognize_audio(audio, api=a.api, engine=a.engine, words=words)
+                res = amivoice.recognize_audio(audio, engine=a.engine, words=words)
             except RuntimeError as e:
                 # 叫び声だけのセリフなどは「信頼度が低い」と結果ごと断られる。値なしとして残し、1回目の値を使う
                 if "confidence is below the threshold" not in str(e):
@@ -529,7 +529,6 @@ def main():
     common.add_argument("--json", type=Path, help="1回目の結果。既定は <動画>.amivoice.json")
 
     api = argparse.ArgumentParser(add_help=False)
-    api.add_argument("--api", choices=["v1", "v2"], default="v1")
     api.add_argument("--engine", default="-a-general")
 
     pick = argparse.ArgumentParser(add_help=False)

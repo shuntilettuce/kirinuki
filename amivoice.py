@@ -14,10 +14,8 @@ from pathlib import Path
 
 import requests
 
-BASE = {
-    "v1": "https://acp-api-async.amivoice.com/v1/recognitions",
-    "v2": "https://acp-api-async.amivoice.com/v2/recognitions",
-}
+# 非同期 HTTP API の v2。感情分析 (sentimentAnalysis) も v2 で使える
+URL = "https://acp-api-async.amivoice.com/v2/recognitions"
 
 
 def _appkey() -> str:
@@ -39,7 +37,7 @@ def extract_audio(media: Path, out_dir: Path) -> Path:
     return out
 
 
-def submit(audio: Path, api: str = "v1", engine: str = "-a-general",
+def submit(audio: Path, engine: str = "-a-general",
            diarization: bool = False, words: list[dict] | None = None) -> str:
     """音声を送ってジョブを登録し、sessionid を返す。結果は wait で受け取る (非同期 HTTP API)。
 
@@ -56,7 +54,7 @@ def submit(audio: Path, api: str = "v1", engine: str = "-a-general",
         opts.append("speakerDiarization=True")
     with audio.open("rb") as f:
         r = requests.post(
-            BASE[api],
+            URL,
             headers={"Authorization": f"Bearer {_appkey()}"},
             data={"d": " ".join(opts)},
             files={"a": (audio.name, f)},
@@ -69,9 +67,9 @@ def submit(audio: Path, api: str = "v1", engine: str = "-a-general",
     return body["sessionid"]
 
 
-def wait(session_id: str, api: str = "v1", interval: float = 10.0) -> dict:
+def wait(session_id: str, interval: float = 10.0) -> dict:
     """ジョブが終わるまで interval 秒ごとに状態を聞き、終わったら結果の JSON を返す。"""
-    url = f"{BASE[api]}/{session_id}"
+    url = f"{URL}/{session_id}"
     while True:
         r = requests.get(url, headers={"Authorization": f"Bearer {_appkey()}"}, timeout=60)
         r.raise_for_status()
@@ -96,21 +94,21 @@ def cut_audio(media: Path, start_ms: int, end_ms: int, out: Path) -> Path:
     return out
 
 
-def recognize_audio(audio: Path, api: str = "v1", engine: str = "-a-general",
+def recognize_audio(audio: Path, engine: str = "-a-general",
                     words: list[dict] | None = None) -> dict:
     """切り出した音声1本を送り、結果を待って返す。refine で使う。"""
-    sid = submit(audio, api=api, engine=engine, words=words)
-    return wait(sid, api=api)
+    sid = submit(audio, engine=engine, words=words)
+    return wait(sid)
 
 
-def recognize(media: Path, out_json: Path, api: str = "v1", engine: str = "-a-general",
+def recognize(media: Path, out_json: Path, engine: str = "-a-general",
               diarization: bool = False) -> dict:
     """配信を丸ごと送り、結果を out_json に保存する (recognize の1回目)。配信の長さと同じだけ利用枠を使う。"""
     with tempfile.TemporaryDirectory() as td:
         audio = extract_audio(media, Path(td))
-        print(f"送信: {audio.name} ({audio.stat().st_size / 1e6:.1f} MB) → {api}")
-        sid = submit(audio, api=api, engine=engine, diarization=diarization)
+        print(f"送信: {audio.name} ({audio.stat().st_size / 1e6:.1f} MB) → v2")
+        sid = submit(audio, engine=engine, diarization=diarization)
     print(f"sessionid={sid}")
-    result = wait(sid, api=api)
+    result = wait(sid)
     out_json.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     return result

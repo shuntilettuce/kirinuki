@@ -28,7 +28,7 @@ flowchart TB
 ## 要る物
 
 - Windows
-- AmiVoice API の APPKEY。感情分析を使うので、非同期 HTTP API の v1 を使う
+- AmiVoice API の APPKEY。非同期 HTTP API の v2 に、感情分析を付けて送る
 - LLM。OpenCode が入っていれば OpenCode Go の DeepSeek V4.1 Flash を使う。無ければ Claude API のキーを入れる
 - AviUtl2。書き出したプロジェクトを開いて仕上げるのに使う
 
